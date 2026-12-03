@@ -16,8 +16,8 @@ typedef struct{
 } wordPosition;
 
 char * orientationString(orientation orientation);
-void solve(char game[ROWS][COLUMNS], char * words[WORDS_QTY], wordPosition wordPositions[WORDS_QTY]);
-int checkOrientation(char game[ROWS][COLUMNS], char * word, int wordLength, int startRow, int startColumn, orientation orientation);
+void solve(char game[ROWS][COLUMNS + 1], char * words[WORDS_QTY], wordPosition wordPositions[WORDS_QTY]);
+int checkOrientation(char game[ROWS][COLUMNS + 1], char * word, int wordLength, int startRow, int startColumn, orientation orientation);
 int getRowIncrement(orientation orientation);
 int getColumnIncrement(orientation orientation);
 
@@ -27,7 +27,7 @@ int main(){
     "EGGS", "LEMONS", "LETTUCE", "OATMEAL", "ORANGES", "POTATOES", "SALMON", "SPINACH", "TOFU", "TOMATOES",
     "WALNUTS", "WATER", "WATERMELON", "WHOLEGRAINS", "YOGURT", "ZUCCHINI"};
 
-    char game[ROWS][COLUMNS] = {    "SXXDLLQTSBWNOQBQOECSBZCIBXPMSW",
+    char game[ROWS][COLUMNS + 1] = {    "SXXDLLQTSBWNOQBQOECSBZCIBXPMSW",
                                     "ZRDYQKOCTRPBASNICJEGRIRUQXCEQC",
                                     "UBEHPMCBUOSKVVYUIIITOEAAMVLROV",
                                     "VKHBAHWLNWWQYCTORUZWCZNWBPWRXT",
@@ -80,7 +80,7 @@ char * orientationString(orientation orientation){
     }
 }
 
-void solve(char game[ROWS][COLUMNS], char * words[WORDS_QTY], wordPosition wordPositions[WORDS_QTY]){
+void solve(char game[ROWS][COLUMNS + 1], char * words[WORDS_QTY], wordPosition wordPositions[WORDS_QTY]){
     int wordPositionsIndex = 0;
     for(int wordIndex = 0; wordIndex<WORDS_QTY; wordIndex++){
         int wordFound = 0;
@@ -103,7 +103,7 @@ void solve(char game[ROWS][COLUMNS], char * words[WORDS_QTY], wordPosition wordP
     }
 }
 
-int checkOrientation(char game[ROWS][COLUMNS], char * word, int wordLength, int startRow, int startColumn, orientation orientation){
+int checkOrientation(char game[ROWS][COLUMNS + 1], char * word, int wordLength, int startRow, int startColumn, orientation orientation){
     int rowIncrement = getRowIncrement(orientation);
     int columnIncrement = getColumnIncrement(orientation);
 
