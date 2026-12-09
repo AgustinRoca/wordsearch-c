@@ -6,5 +6,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: make test CFLAGS="-std=c99 -Wall -Wextra -Werror"
+      - uses: actions/checkout@v7
+      - run: make test CFLAGS="-std=c99 -Wall -Wextra -Wpedantic -Werror"
+      - name: Again with AddressSanitizer and UndefinedBehaviorSanitizer
+        run: make clean test CFLAGS="-std=c99 -g -fsanitize=address,undefined -fno-sanitize-recover=all"
